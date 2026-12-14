@@ -7,6 +7,7 @@ from pathlib import Path
 from pietlib import (
     Widget,
     add,
+    decorate_mondrian,
     dup,
     emit_char,
     emit_from_alphabet,
@@ -207,17 +208,18 @@ def build_pietfleur() -> Widget:
 def main() -> None:
     out_dir = Path(__file__).resolve().parent
     grid = finalize_program(build_pietfleur())
+    art_grid = decorate_mondrian(grid, palette="mondrian", seed=42, color_prob=0.45)
 
     raw_png = out_dir / "pietfleur.png"
     art_png = out_dir / "pietfleur_art.png"
 
     write_png(grid, raw_png, codel_size=1)
-    write_png(grid, art_png, codel_size=6)
+    write_png(art_grid, art_png, codel_size=6)
 
     h = len(grid)
     w = len(grid[0])
     print(f"Built {raw_png.name}: {w}x{h} codels (1 px/codel)")
-    print(f"Built {art_png.name}: {w * 6}x{h * 6} px (6 px/codel)")
+    print(f"Built {art_png.name}: {w * 6}x{h * 6} px (6 px/codel, Mondrian-decorated)")
 
 
 if __name__ == "__main__":

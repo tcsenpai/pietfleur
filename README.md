@@ -51,7 +51,7 @@ printf "4\n1\n123456789\n987654321\n" | pietcc -s 1 -i pietfleur.png
 
 ## Rebuilding the PNG
 
-`build.py` pulls [`pietlib`](https://github.com/tcsenpai/pietlib) and regenerates both `pietfleur.png` (1 px/codel) and `pietfleur_art.png` (6 px/codel):
+`build.py` pulls [`pietlib`](https://github.com/tcsenpai/pietlib) (`v0.4.0`) and regenerates both `pietfleur.png` (1 px/codel, fused linear strips) and `pietfleur_art.png` (6 px/codel, dead zones decorated with `pietlib.art.decorate_mondrian`):
 
 ```bash
 uv run python build.py
