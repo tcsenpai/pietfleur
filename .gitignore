@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+pietfleur
+*.bc
+*.ll
+*.s
+*.o
+npiet-trace.png
+.DS_Store
